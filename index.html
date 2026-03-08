@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Visit Taniti – Your Tropical Escape</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --sand:#F5ECD7;
+  --ocean:#1A6B8A;
+  --deep:#0D3D52;
+  --coral:#E8694A;
+  --leaf:#2D6A4F;
+  --warm:#FFF8EE;
+  --text:#1C1C1C;
+  --muted:#6B6B6B;
+  --white:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--warm);color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;background:rgba(13,61,82,0.95);backdrop-filter:blur(8px);}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--sand);letter-spacing:0.02em;}
+.logo span{color:var(--coral);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:rgba(245,236,215,0.85);text-decoration:none;font-size:0.9rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--coral);}
+.nav-cta{background:var(--coral);color:white;border:none;padding:0.5rem 1.2rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;letter-spacing:0.05em;text-transform:uppercase;transition:background 0.2s;}
+.nav-cta:hover{background:#d05538;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{width:24px;height:2px;background:var(--sand);transition:all 0.3s;}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:var(--deep);padding:1.5rem;z-index:99;}
+.mobile-menu a{display:block;color:var(--sand);text-decoration:none;padding:0.8rem 0;border-bottom:1px solid rgba(255,255,255,0.1);font-weight:500;}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh;padding-top:70px;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{height:92vh;min-height:580px;background:linear-gradient(150deg,var(--deep) 0%,var(--ocean) 50%,#1a8a6b 100%);position:relative;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;opacity:0.15;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero-waves{position:absolute;bottom:0;left:0;right:0;}
+.hero-content{position:relative;z-index:2;padding:0 8%;max-width:700px;}
+.hero-tag{display:inline-block;background:rgba(232,105,74,0.2);border:1px solid var(--coral);color:var(--coral);padding:0.3rem 0.9rem;border-radius:20px;font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.1;color:var(--white);margin-bottom:1.2rem;}
+.hero h1 em{color:var(--sand);font-style:italic;}
+.hero p{font-size:1.1rem;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:2rem;max-width:520px;}
+.btn-group{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:var(--coral);color:white;border:none;padding:0.9rem 2rem;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-block;}
+.btn-primary:hover{background:#d05538;transform:translateY(-2px);}
+.btn-secondary{background:transparent;color:var(--sand);border:2px solid rgba(245,236,215,0.5);padding:0.9rem 2rem;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-block;}
+.btn-secondary:hover{border-color:var(--sand);background:rgba(245,236,215,0.08);}
+.hero-stats{display:flex;gap:3rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.15);}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--sand);display:block;}
+.stat-label{font-size:0.82rem;color:rgba(255,255,255,0.6);letter-spacing:0.05em;text-transform:uppercase;}
+
+/* SECTION BASICS */
+.section{padding:5rem 8%;}
+.section-label{font-size:0.8rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--coral);margin-bottom:0.7rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--deep);line-height:1.2;margin-bottom:1rem;}
+.section-sub{color:var(--muted);font-size:1rem;line-height:1.7;max-width:560px;}
+
+/* TOP PICKS */
+.top-picks{background:var(--warm);}
+.picks-header{text-align:center;margin-bottom:3.5rem;}
+.picks-header .section-sub{margin:0 auto;}
+.picks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.pick-card{border-radius:12px;overflow:hidden;background:white;box-shadow:0 4px 20px rgba(0,0,0,0.07);transition:transform 0.25s,box-shadow 0.25s;cursor:pointer;}
+.pick-card:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(0,0,0,0.12);}
+.pick-img{height:220px;display:flex;align-items:flex-end;padding:1.2rem;position:relative;}
+.pick-img.beach{background:linear-gradient(180deg,rgba(26,107,138,0.3) 0%,rgba(13,61,82,0.7) 100%),linear-gradient(135deg,#4CB8C4 0%,#3CD3AD 100%);}
+.pick-img.volcano{background:linear-gradient(180deg,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.65) 100%),linear-gradient(135deg,#8B4513 0%,#DC6B1A 100%);}
+.pick-img.rainforest{background:linear-gradient(180deg,rgba(0,0,0,0.1) 0%,rgba(0,0,0,0.6) 100%),linear-gradient(135deg,#2D6A4F 0%,#52B788 100%);}
+.pick-img-icon{font-size:2.8rem;position:absolute;top:1.2rem;right:1.2rem;opacity:0.9;}
+.pick-img-label{color:white;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;position:relative;z-index:2;}
+.pick-body{padding:1.2rem 1.4rem 1.5rem;}
+.pick-body p{font-size:0.9rem;color:var(--muted);line-height:1.6;margin-bottom:1.2rem;}
+.pick-link{color:var(--ocean);font-size:0.88rem;font-weight:600;text-decoration:none;letter-spacing:0.03em;display:inline-flex;align-items:center;gap:0.3rem;transition:color 0.2s;}
+.pick-link:hover{color:var(--coral);}
+
+/* QUICK INFO STRIP */
+.info-strip{background:var(--deep);padding:3rem 8%;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;}
+.info-item{text-align:center;}
+.info-icon{font-size:2rem;display:block;margin-bottom:0.6rem;}
+.info-label{color:rgba(255,255,255,0.5);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:0.3rem;}
+.info-value{color:var(--sand);font-size:0.95rem;font-weight:500;}
+
+/* EXPLORE PAGE */
+.page-hero{background:linear-gradient(135deg,var(--deep) 0%,var(--ocean) 100%);padding:5rem 8% 4rem;color:white;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);margin-bottom:0.8rem;}
+.page-hero p{opacity:0.8;font-size:1rem;max-width:500px;}
+.breadcrumb{font-size:0.82rem;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;}
+.breadcrumb a{color:rgba(255,255,255,0.6);text-decoration:none;}
+
+.filter-bar{background:white;border-bottom:1px solid #eee;padding:0 8%;position:sticky;top:70px;z-index:50;display:flex;align-items:center;gap:0.5rem;overflow-x:auto;}
+.filter-tab{padding:1rem 1.3rem;border:none;background:none;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all 0.2s;}
+.filter-tab.active,.filter-tab:hover{color:var(--ocean);border-bottom-color:var(--ocean);}
+.filter-label{font-size:0.8rem;color:var(--muted);padding:0 0.5rem;white-space:nowrap;}
+
+.activities-section{padding:3rem 8%;}
+.activities-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+.activity-card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 15px rgba(0,0,0,0.07);transition:transform 0.2s,box-shadow 0.2s;}
+.activity-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,0.11);}
+.act-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;}
+.act-img.c1{background:linear-gradient(135deg,#74b9ff,#0984e3);}
+.act-img.c2{background:linear-gradient(135deg,#fd79a8,#e84393);}
+.act-img.c3{background:linear-gradient(135deg,#55efc4,#00b894);}
+.act-img.c4{background:linear-gradient(135deg,#fdcb6e,#e17055);}
+.act-img.c5{background:linear-gradient(135deg,#a29bfe,#6c5ce7);}
+.act-img.c6{background:linear-gradient(135deg,#81ecec,#00cec9);}
+.act-body{padding:1.2rem;}
+.act-tag{display:inline-block;background:#f0f7fa;color:var(--ocean);font-size:0.75rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:3px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.6rem;}
+.act-body h3{font-size:1rem;font-weight:600;margin-bottom:0.4rem;color:var(--text);}
+.act-body p{font-size:0.87rem;color:var(--muted);line-height:1.55;margin-bottom:1rem;}
+.act-footer{display:flex;gap:0.6rem;}
+.btn-details{flex:1;padding:0.55rem;border:2px solid var(--ocean);background:none;color:var(--ocean);border-radius:5px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-details:hover{background:var(--ocean);color:white;}
+.btn-book{flex:1;padding:0.55rem;border:none;background:var(--coral);color:white;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;transition:background 0.2s;}
+.btn-book:hover{background:#d05538;}
+
+/* STAY PAGE */
+.lodging-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;}
+.lodging-card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 15px rgba(0,0,0,0.07);transition:transform 0.2s;}
+.lodging-card:hover{transform:translateY(-4px);}
+.lodge-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:3rem;}
+.lodge-img.l1{background:linear-gradient(135deg,#1A6B8A,#0D3D52);}
+.lodge-img.l2{background:linear-gradient(135deg,#2D6A4F,#52b788);}
+.lodge-img.l3{background:linear-gradient(135deg,#E8694A,#c0392b);}
+.lodge-img.l4{background:linear-gradient(135deg,#fdcb6e,#f39c12);}
+.lodge-img.l5{background:linear-gradient(135deg,#a29bfe,#6c5ce7);}
+.lodge-body{padding:1.2rem;}
+.stars{color:#f39c12;font-size:0.9rem;margin-bottom:0.3rem;}
+.lodge-body h3{font-size:1rem;font-weight:600;margin-bottom:0.3rem;}
+.lodge-price{font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem;}
+.lodge-desc{font-size:0.87rem;color:var(--muted);line-height:1.55;margin-bottom:1rem;}
+.btn-book-lodge{width:100%;padding:0.65rem;border:none;background:var(--ocean);color:white;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s;}
+.btn-book-lodge:hover{background:var(--deep);}
+.notice-box{background:linear-gradient(135deg,rgba(26,107,138,0.08),rgba(13,61,82,0.05));border:1px solid rgba(26,107,138,0.2);border-radius:8px;padding:1.2rem 1.5rem;margin-bottom:2.5rem;font-size:0.9rem;color:var(--deep);}
+.notice-box strong{display:block;margin-bottom:0.3rem;}
+
+/* EAT & DRINK PAGE */
+.restaurant-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+.restaurant-card{background:white;border-radius:10px;padding:1.4rem;box-shadow:0 3px 15px rgba(0,0,0,0.07);}
+.rest-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;}
+.rest-header h3{font-size:1rem;font-weight:600;}
+.cuisine-tag{font-size:0.75rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:3px;text-transform:uppercase;letter-spacing:0.05em;}
+.tag-local{background:#e8f5e9;color:var(--leaf);}
+.tag-american{background:#e3f2fd;color:#1565C0;}
+.tag-asian{background:#fce4ec;color:#c62828;}
+.tag-pub{background:#fff3e0;color:#e65100;}
+.rest-hours{font-size:0.82rem;color:var(--muted);margin-bottom:0.6rem;}
+.rest-desc{font-size:0.87rem;color:var(--muted);line-height:1.55;}
+.alcohol-notice{background:linear-gradient(135deg,rgba(232,105,74,0.1),rgba(232,105,74,0.05));border:1px solid rgba(232,105,74,0.3);border-radius:8px;padding:1.2rem 1.5rem;margin-bottom:2rem;}
+.alcohol-notice h4{color:var(--coral);font-size:0.95rem;font-weight:700;margin-bottom:0.5rem;}
+.alcohol-notice p{font-size:0.87rem;color:var(--text);line-height:1.6;}
+.grocery-section{background:white;border-radius:10px;padding:1.8rem;box-shadow:0 3px 15px rgba(0,0,0,0.07);margin-top:2.5rem;}
+.grocery-section h3{font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:var(--deep);}
+.grocery-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;}
+.grocery-item{background:#f8f9fa;border-radius:6px;padding:0.7rem 1rem;font-size:0.87rem;color:var(--text);}
+.grocery-item span{display:block;font-size:0.78rem;color:var(--muted);margin-top:0.2rem;}
+
+/* VISITOR INFO PAGE */
+.transport-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem;margin-bottom:3rem;}
+.transport-card{background:white;border-radius:10px;padding:1.5rem;text-align:center;box-shadow:0 3px 15px rgba(0,0,0,0.07);}
+.transport-icon{font-size:2.5rem;display:block;margin-bottom:0.8rem;}
+.transport-card h3{font-size:0.95rem;font-weight:700;margin-bottom:0.4rem;color:var(--deep);}
+.transport-card p{font-size:0.83rem;color:var(--muted);line-height:1.5;}
+.accordion-section{margin-bottom:3rem;}
+.accordion-section h2{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--deep);margin-bottom:1.2rem;}
+.accordion-item{border:1px solid #e0e0e0;border-radius:8px;margin-bottom:0.6rem;overflow:hidden;}
+.accordion-header{width:100%;background:white;border:none;padding:1rem 1.3rem;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left;transition:background 0.2s;}
+.accordion-header:hover{background:#f8f9fa;}
+.accordion-header.open{background:var(--deep);color:white;}
+.accordion-arrow{transition:transform 0.3s;font-size:0.8rem;}
+.accordion-header.open .accordion-arrow{transform:rotate(180deg);}
+.accordion-body{display:none;padding:1rem 1.3rem;background:white;font-size:0.9rem;color:var(--muted);line-height:1.7;border-top:1px solid #eee;}
+.accordion-body.open{display:block;}
+.local-laws{background:linear-gradient(135deg,rgba(232,105,74,0.08),rgba(232,105,74,0.03));border:1px solid rgba(232,105,74,0.25);border-radius:10px;padding:1.8rem;margin-bottom:2rem;}
+.local-laws h3{color:var(--coral);font-size:1.1rem;font-weight:700;margin-bottom:1rem;}
+.law-item{display:flex;gap:0.8rem;margin-bottom:0.7rem;font-size:0.9rem;line-height:1.6;}
+.law-item:last-child{margin-bottom:0;}
+.law-icon{font-size:1.1rem;flex-shrink:0;margin-top:0.1rem;}
+.emergency-box{background:var(--deep);color:white;border-radius:10px;padding:1.8rem;}
+.emergency-box h3{font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--sand);}
+.emergency-list{list-style:none;}
+.emergency-list li{padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.1);font-size:0.88rem;display:flex;justify-content:space-between;}
+.emergency-list li:last-child{border-bottom:none;}
+.emergency-list span{color:var(--coral);font-weight:600;}
+
+/* SEARCH BAR */
+.search-wrapper{position:relative;max-width:360px;}
+.search-input{width:100%;padding:0.6rem 1rem 0.6rem 2.5rem;border:none;background:rgba(255,255,255,0.12);border-radius:20px;color:white;font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;}
+.search-input::placeholder{color:rgba(255,255,255,0.5);}
+.search-icon{position:absolute;left:0.8rem;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.5);font-size:0.9rem;pointer-events:none;}
+
+/* FOOTER */
+footer{background:var(--deep);color:rgba(255,255,255,0.7);padding:3.5rem 8% 2rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem;}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--sand);margin-bottom:0.8rem;}
+.footer-tagline{font-size:0.85rem;line-height:1.6;margin-bottom:1rem;}
+.footer-col h4{font-size:0.82rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--sand);margin-bottom:1rem;}
+.footer-col a{display:block;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.87rem;margin-bottom:0.5rem;transition:color 0.2s;}
+.footer-col a:hover{color:var(--coral);}
+.footer-emergency{background:rgba(232,105,74,0.15);border:1px solid rgba(232,105,74,0.3);border-radius:8px;padding:1rem;margin-top:1rem;}
+.footer-emergency h5{color:var(--coral);font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;}
+.footer-emergency p{font-size:0.82rem;line-height:1.5;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:white;border-radius:12px;padding:2rem;max-width:460px;width:100%;position:relative;max-height:90vh;overflow-y:auto;}
+.modal h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--deep);margin-bottom:0.5rem;}
+.modal p{font-size:0.9rem;color:var(--muted);line-height:1.65;margin-bottom:1rem;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--muted);}
+.modal .btn-primary{width:100%;text-align:center;}
+.modal-note{font-size:0.8rem;color:var(--muted);text-align:center;margin-top:0.8rem;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .picks-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .info-strip{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:650px){
+  .nav-links,.nav-cta,.search-wrapper{display:none;}
+  .hamburger{display:flex;}
+  .picks-grid{grid-template-columns:1fr;}
+  .info-strip{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.5rem;}
+  .section{padding:3.5rem 5%;}
+  .activities-section,.page-hero{padding-left:5%;padding-right:5%;}
+  .filter-bar{padding:0 5%;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Visit <span>Taniti</span></div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('home',this)">Home</a></li>
+    <li><a href="#" onclick="showPage('explore',this)">Explore</a></li>
+    <li><a href="#" onclick="showPage('stay',this)">Stay</a></li>
+    <li><a href="#" onclick="showPage('eat',this)">Eat &amp; Drink</a></li>
+    <li><a href="#" onclick="showPage('info',this)">Visitor Info</a></li>
+  </ul>
+  <div class="search-wrapper">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" placeholder="Search activities, hotels…"/>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home',null);toggleMenu()">Home</a>
+  <a href="#" onclick="showPage('explore',null);toggleMenu()">Explore</a>
+  <a href="#" onclick="showPage('stay',null);toggleMenu()">Stay</a>
+  <a href="#" onclick="showPage('eat',null);toggleMenu()">Eat &amp; Drink</a>
+  <a href="#" onclick="showPage('info',null);toggleMenu()">Visitor Info</a>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Pacific Island Escape</div>
+      <h1>Discover <em>Taniti</em>,<br>Your Tropical Paradise</h1>
+      <p>Pristine beaches, lush rainforests, an active volcano, and warm Tanitian hospitality — all on one breathtaking island.</p>
+      <div class="btn-group">
+        <a class="btn-primary" href="#" onclick="showPage('explore',null)">Explore Activities</a>
+        <a class="btn-secondary" href="#" onclick="showPage('info',null)">Plan Your Visit</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-num">500mi²</span><span class="stat-label">Island Area</span></div>
+        <div><span class="stat-num">10+</span><span class="stat-label">Restaurants</span></div>
+        <div><span class="stat-num">20+</span><span class="stat-label">Activities</span></div>
+      </div>
+    </div>
+    <svg class="hero-waves" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1350,50 1440,40 L1440,80 L0,80 Z" fill="#FFF8EE"/>
+    </svg>
+  </div>
+
+  <!-- TOP PICKS -->
+  <div class="section top-picks">
+    <div class="picks-header">
+      <div class="section-label">Top Picks</div>
+      <h2 class="section-title">What Visitors Love Most</h2>
+      <p class="section-sub">Whether you're after adventure, relaxation, or culture — Taniti has something for every traveler.</p>
+    </div>
+    <div class="picks-grid">
+      <div class="pick-card" onclick="showPage('explore',null)">
+        <div class="pick-img beach">
+          <span class="pick-img-icon">🏖️</span>
+          <div class="pick-img-label">White Sand Beaches</div>
+        </div>
+        <div class="pick-body">
+          <p>Yellow Leaf Bay's sandy shores and crystal waters are the top reason visitors choose Taniti. Relax, snorkel, or explore the coastline.</p>
+          <a class="pick-link" href="#" onclick="showPage('explore',null)">See beach activities →</a>
+        </div>
+      </div>
+      <div class="pick-card" onclick="showPage('explore',null)">
+        <div class="pick-img volcano">
+          <span class="pick-img-icon">🌋</span>
+          <div class="pick-img-label">Active Volcano</div>
+        </div>
+        <div class="pick-body">
+          <p>Taniti's small but spectacular active volcano is a must-see. Guided tours offer safe viewing routes and incredible photos.</p>
+          <a class="pick-link" href="#" onclick="showPage('explore',null)">Book a volcano tour →</a>
+        </div>
+      </div>
+      <div class="pick-card" onclick="showPage('explore',null)">
+        <div class="pick-img rainforest">
+          <span class="pick-img-icon">🌿</span>
+          <div class="pick-img-label">Rainforest Adventures</div>
+        </div>
+        <div class="pick-body">
+          <p>Zip-line through the lush Tanitian rainforest or hike guided trails. Perfect for families and adventure seekers alike.</p>
+          <a class="pick-link" href="#" onclick="showPage('explore',null)">Explore the rainforest →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK INFO STRIP -->
+  <div class="info-strip">
+    <div class="info-item"><span class="info-icon">💵</span><span class="info-label">Currency</span><span class="info-value">US Dollar (also EUR &amp; JPY)</span></div>
+    <div class="info-item"><span class="info-icon">🔌</span><span class="info-label">Power</span><span class="info-value">120V (US standard)</span></div>
+    <div class="info-item"><span class="info-icon">✈️</span><span class="info-label">Arrival</span><span class="info-value">Air or Weekly Cruise Ship</span></div>
+    <div class="info-item"><span class="info-icon">🏥</span><span class="info-label">Medical</span><span class="info-value">1 Hospital + Several Clinics</span></div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Visit Taniti</div>
+        <p class="footer-tagline">The official tourism website of the island of Taniti — where tropical beauty meets warm hospitality.</p>
+        <div class="footer-emergency">
+          <h5>🚨 Emergency Contacts</h5>
+          <p>Hospital: +1 (808) 555-0100<br>Police: +1 (808) 555-0911<br>Clinics: +1 (808) 555-0120</p>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Explore</h4>
+        <a href="#" onclick="showPage('explore',null)">All Activities</a>
+        <a href="#" onclick="showPage('explore',null)">Beaches</a>
+        <a href="#" onclick="showPage('explore',null)">Volcano Tours</a>
+        <a href="#" onclick="showPage('explore',null)">Rainforest Hikes</a>
+      </div>
+      <div class="footer-col"><h4>Visit</h4>
+        <a href="#" onclick="showPage('stay',null)">Lodging</a>
+        <a href="#" onclick="showPage('eat',null)">Restaurants</a>
+        <a href="#" onclick="showPage('info',null)">Transportation</a>
+        <a href="#" onclick="showPage('info',null)">Visitor Info</a>
+      </div>
+      <div class="footer-col"><h4>Helpful Info</h4>
+        <a href="#" onclick="showPage('info',null)">Currency &amp; Payments</a>
+        <a href="#" onclick="showPage('info',null)">Local Laws</a>
+        <a href="#" onclick="showPage('info',null)">Holiday Schedule</a>
+        <a href="#" onclick="showPage('info',null)">Safety Tips</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tanitian Government Tourism Office</span>
+      <span>taniti.gov.tp</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== EXPLORE PAGE ===== -->
+<div class="page" id="page-explore">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home',null)">Home</a> / Explore</div>
+    <h1>Explore Taniti</h1>
+    <p>From volcanic hikes to snorkeling adventures — find your perfect Tanitian experience.</p>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">Filter by:</span>
+    <button class="filter-tab active" onclick="filterActivities('all',this)">All Activities</button>
+    <button class="filter-tab" onclick="filterActivities('nature',this)">Nature &amp; Outdoors</button>
+    <button class="filter-tab" onclick="filterActivities('culture',this)">Culture &amp; History</button>
+    <button class="filter-tab" onclick="filterActivities('entertainment',this)">Entertainment</button>
+    <button class="filter-tab" onclick="filterActivities('water',this)">Water Activities</button>
+  </div>
+
+  <div class="activities-section">
+    <div class="activities-grid" id="activitiesGrid">
+      <div class="activity-card" data-cat="nature">
+        <div class="act-img c1">🌋</div>
+        <div class="act-body"><div class="act-tag">Nature</div><h3>Volcano Tour</h3><p>A guided tour to Taniti's active volcano with safe viewing platforms and expert commentary on local geology.</p><div class="act-footer"><button class="btn-details" onclick="openModal('Volcano Tour','A professionally guided excursion to Taniti\'s active volcano. Tours run daily at 8am and 2pm and last approximately 3 hours. Price includes transport from Taniti City.')">Details</button><button class="btn-book" onclick="openModal('Book: Volcano Tour','Select a date and party size to reserve your spot on the next available tour. Confirmation is sent by email within 24 hours.')">Book Now</button></div></div>
+      </div>
+      <div class="activity-card" data-cat="nature">
+        <div class="act-img c3">🌿</div>
+        <div class="act-body"><div class="act-tag">Nature</div><h3>Rainforest Zip-Line</h3><p>Soar through the forest canopy on one of Taniti's most thrilling adventures. Suitable for ages 10 and up.</p><div class="act-footer"><button class="btn-details" onclick="openModal('Rainforest Zip-Line','Full-day zip-line experience through Taniti\'s tropical rainforest. Includes 8 lines, a suspension bridge, and a guided jungle walk. All safety equipment provided.')">Details</button><button class="btn-book" onclick="openModal('Book: Rainforest Zip-Line','Reserve your zip-line adventure by selecting a date and group size below. Groups of 4 or more receive a 10% discount.')">Book Now</button></div></div>
+      </div>
+      <div class="activity-card" data-cat="nature">
+        <div class="act-img c2">🥾</div>
+        <div class="act-body"><div class="act-tag">Nature</div><h3>Rainforest Hiking</h3><p>Self-guided or ranger-led hikes through Taniti's stunning rainforest trails. Multiple difficulty levels available.</p><div class="act-footer"><button class="btn-details" onclick="openModal('Rainforest Hiking','Trail maps are available at the Taniti City visitor center. Three main trails: 2-mile easy loop, 5-mile moderate ridge trail, and 9-mile advanced summit trail.')">Details</button><button class="btn-book" onclick="openModal('Book: Guided Hike','Book a ranger-led hike for your group. Private guided tours available for an additional fee.')">Book Now</button></div></div>
+      </div>
+      <div class="activity-card" data-cat="water">
+        <div class="act-img c1">🤿</div>
+        <div class="act-body"><div class="act-tag">Water</div><h3>Snorkeling</h3><p>Explore Taniti's vibrant coral reef and tropical marine life just off the shores of Yellow Leaf Bay.</p><div class="act-footer"><button class="btn-details" onclick="openModal('Snorkeling','Equipment rentals available at the beach. Guided group snorkel tours depart daily at 9am and 1pm. Beginner-friendly spots near shore.')">Details</button><button class="btn-book" onclick="openModal('Book: Snorkeling Tour','Reserve a guided snorkeling tour. Equipment included. Tours last 90 minutes.')">Book Now</button></div></div>
+      </div>
+      <div class="activity-card" data-cat="water">
+        <div class="act-img c4">🎣</div>
+        <div class="act-body"><div class="act-tag">Water</div><h3>Chartered Fishing</h3><p>Deep-sea fishing charters departing from the harbor. All equipment provided. Half-day and full-day options.</p><div class="act-footer"><button class="btn-details" onclick="openModal('Chartered Fishing','Half-day (4hr) and full-day (8hr) fishing charters. Equipment, bait, and licensed captain included. Maximum 6 passengers per charter.')">Details</button><button class="btn-book" onclick="openModal('Book: Fishing Charter','Select your preferred charter length and date to reserve your spot.')">Book Now</button></div></div>
+      </div>
+      <div class="activity-card" data-cat="water">
+        <div class="act-img c1">🚁</div>
+        <div class="act-body"><div class="act-tag">Nature</div><h3>Helicopter Rides</h3><p>See the entire island from above — beaches, volcano, rainforest, and harbor — on an unforgettable aerial tour.</p><div class="act-footer"><button class="btn-details" onclick="openModal('Helicopter Rides','30-minute and 60-minute aerial tours of Taniti Island. Departures from the airport. Maximum 3 passengers. Book at least 48 hours in advance.')">Details</button><button class="btn-book" onclick="openModal('Book: Helicopter Tour','Select tour length and date. Advance booking required.')">Book Now</button></div></div>
+      </div>
+      <div class="activity-card" data-cat="culture">
+        <div class="act-img c5">🏛️</div>
+        <div class="act-body"><div class="act-tag">Culture</div><h3>History Museum</h3><p>Explore Taniti's rich indigenous history and cultural heritage at the local history museum in Taniti City.</p><div class="act-footer"><button class="btn-details" onclick="openModal('Local History Museum','Open Tuesday–Sunday, 9am–5pm. Admission: Adults $8, Children under 12 free. Located in central Taniti City. Closed on national holidays.')">Details</button><button class="btn-book" onclick="openModal('Book: Museum Tickets','Purchase discounted group tickets online. Walk-in also available.')">Book Now</button></div></div>
+      </div>
+      <div class="activity-card" data-cat="culture">
+        <div class="act-img c5">🎨</div>
+        <div class="act-body"><div class="act-tag">Culture</div><h3>Art Galleries</h3><p>Browse rotating collections of local and regional art across several galleries in Merriton Landing.</p><div class="act-footer"><button class="btn-details" onclick="openModal('Art Galleries','Multiple galleries in Merriton Landing area. Most open daily 10am–6pm. Free entry. Special exhibitions may have fees.')">Details</button><button class="btn-book" onclick="openModal('Gallery Tours','Private guided gallery tours can be arranged through the visitor center.')">Book Now</button></div></div>
+      </div>
+      <div class="activity-card" data-cat="entertainment">
+        <div class="act-img c4">🎳</div>
+        <div class="act-body"><div class="act-tag">Entertainment</div><h3>Bowling &amp; Arcade</h3><p>Family-friendly entertainment in Merriton Landing. Bowling lanes, arcade games, and more for all ages.</p><div class="act-footer"><button class="btn-details" onclick="openModal('Bowling & Arcade','Located in Merriton Landing. Bowling: $5/game per person. Arcade: tokens sold on-site. Open daily noon–10pm.')">Details</button><button class="btn-book" onclick="openModal('Reserve Bowling Lanes','Reserve a lane in advance for your group, especially on weekends.')">Book Now</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand">Visit Taniti</div><div class="footer-emergency"><h5>🚨 Emergency Contacts</h5><p>Hospital: +1 (808) 555-0100<br>Police: +1 (808) 555-0911</p></div></div>
+      <div class="footer-col"><h4>Explore</h4><a href="#" onclick="showPage('explore',null)">All Activities</a><a href="#" onclick="showPage('stay',null)">Lodging</a><a href="#" onclick="showPage('eat',null)">Eat &amp; Drink</a></div>
+      <div class="footer-col"><h4>Info</h4><a href="#" onclick="showPage('info',null)">Transportation</a><a href="#" onclick="showPage('info',null)">Visitor Info</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Local Laws</a><a href="#">Holiday Schedule</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Tanitian Government Tourism Office</span><span>taniti.gov.tp</span></div>
+  </footer>
+</div>
+
+<!-- ===== STAY PAGE ===== -->
+<div class="page" id="page-stay">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home',null)">Home</a> / Stay</div>
+    <h1>Where to Stay</h1>
+    <p>Taniti offers a wide range of lodging options — from budget-friendly hostels to a four-star resort.</p>
+  </div>
+
+  <div class="activities-section">
+    <div class="notice-box"><strong>Government Regulated &amp; Inspected</strong> All lodging on Taniti is strictly regulated and regularly inspected by the Tanitian government to ensure quality and guest safety.</div>
+
+    <div class="filter-bar" style="position:relative;top:auto;margin-bottom:1.5rem;padding:0;background:none;border:none;">
+      <span class="filter-label" style="color:var(--muted);">Filter by type:</span>
+      <button class="filter-tab active" onclick="this.parentElement.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">All</button>
+      <button class="filter-tab" onclick="this.parentElement.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Resort &amp; Hotels</button>
+      <button class="filter-tab" onclick="this.parentElement.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">B&amp;Bs</button>
+      <button class="filter-tab" onclick="this.parentElement.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Private Rentals</button>
+      <button class="filter-tab" onclick="this.parentElement.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Hostel</button>
+    </div>
+
+    <div class="lodging-grid">
+      <div class="lodging-card"><div class="lodge-img l1">🏨</div><div class="lodge-body"><div class="stars">★★★★</div><h3>Yellow Leaf Bay Resort</h3><div class="lodge-price">From $250/night</div><p class="lodge-desc">Taniti's only four-star resort, located steps from the beach on Yellow Leaf Bay. Full-service amenities including spa, restaurant, and pool.</p><button class="btn-book-lodge" onclick="openModal('Book: Yellow Leaf Bay Resort','Select your check-in/check-out dates and room type. Confirmation within 24 hours. Free cancellation up to 48 hours before arrival.')">View Availability</button></div></div>
+
+      <div class="lodging-card"><div class="lodge-img l2">🏩</div><div class="lodge-body"><div class="stars">★★★</div><h3>Taniti City Hotel</h3><div class="lodge-price">From $120/night</div><p class="lodge-desc">Centrally located family hotel in Taniti City. Walking distance to restaurants, the history museum, and public transit.</p><button class="btn-book-lodge" onclick="openModal('Book: Taniti City Hotel','Select dates and room type. Rooms available for 1-4 guests. Family suites available.')">View Availability</button></div></div>
+
+      <div class="lodging-card"><div class="lodge-img l3">🏠</div><div class="lodge-body"><div class="stars">★★★</div><h3>Merriton Landing B&amp;B</h3><div class="lodge-price">From $95/night</div><p class="lodge-desc">Charming family-run bed and breakfast in the heart of Merriton Landing. Homemade breakfast included each morning.</p><button class="btn-book-lodge" onclick="openModal('Book: Merriton Landing B&B','Select dates. Breakfast included. Maximum 2 guests per room. Contact host for group inquiries.')">View Availability</button></div></div>
+
+      <div class="lodging-card"><div class="lodge-img l4">🛖</div><div class="lodge-body"><div class="stars">★★</div><h3>Beach House Rental</h3><div class="lodge-price">From $180/night</div><p class="lodge-desc">Private beachfront home sleeping up to 8 guests. Ideal for families or groups. Full kitchen, outdoor deck, and direct beach access.</p><button class="btn-book-lodge" onclick="openModal('Book: Beach House Rental','Weekly bookings preferred (7-night minimum during peak season). Sleeps up to 8. Full kitchen and outdoor grill.')">View Availability</button></div></div>
+
+      <div class="lodging-card"><div class="lodge-img l5">🎒</div><div class="lodge-body"><div class="stars">★</div><h3>Taniti Backpackers Hostel</h3><div class="lodge-price">From $30/night</div><p class="lodge-desc">Budget-friendly shared dormitory and private rooms near the harbor. Common kitchen, lounge, and free luggage storage.</p><button class="btn-book-lodge" onclick="openModal('Book: Backpackers Hostel','Dorm beds and private rooms available. Check-in from 3pm. Free lockers and Wi-Fi included.')">View Availability</button></div></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand">Visit Taniti</div><div class="footer-emergency"><h5>🚨 Emergency Contacts</h5><p>Hospital: +1 (808) 555-0100<br>Police: +1 (808) 555-0911</p></div></div>
+      <div class="footer-col"><h4>Explore</h4><a href="#" onclick="showPage('explore',null)">Activities</a><a href="#" onclick="showPage('eat',null)">Eat &amp; Drink</a></div>
+      <div class="footer-col"><h4>Info</h4><a href="#" onclick="showPage('info',null)">Transportation</a><a href="#" onclick="showPage('info',null)">Visitor Info</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Tanitian Government Tourism Office</span><span>taniti.gov.tp</span></div>
+  </footer>
+</div>
+
+<!-- ===== EAT & DRINK PAGE ===== -->
+<div class="page" id="page-eat">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home',null)">Home</a> / Eat &amp; Drink</div>
+    <h1>Eat &amp; Drink</h1>
+    <p>From fresh local fish and rice to Pan-Asian favorites — Taniti's 10 restaurants offer something for every taste.</p>
+  </div>
+
+  <div class="activities-section">
+    <div class="alcohol-notice"><h4>⚠️ Alcohol Hours &amp; Age Notice</h4><p>Alcohol may not be served or sold between <strong>midnight and 9:00 a.m.</strong> The legal drinking age on Taniti is <strong>18 years old.</strong> Please plan accordingly and drink responsibly.</p></div>
+
+    <div class="filter-bar" style="position:relative;top:auto;margin-bottom:1.5rem;padding:0;background:none;border:none;">
+      <span class="filter-label" style="color:var(--muted);">Filter by cuisine:</span>
+      <button class="filter-tab active" onclick="filterFood('all',this)">All</button>
+      <button class="filter-tab" onclick="filterFood('local',this)">Local Tanitian</button>
+      <button class="filter-tab" onclick="filterFood('american',this)">American</button>
+      <button class="filter-tab" onclick="filterFood('asian',this)">Pan-Asian</button>
+      <button class="filter-tab" onclick="filterFood('pub',this)">Pubs &amp; Drinks</button>
+    </div>
+
+    <div class="restaurant-grid" id="restaurantGrid">
+      <div class="restaurant-card" data-food="local"><div class="rest-header"><h3>Taniti Fish House</h3><span class="cuisine-tag tag-local">Local</span></div><div class="rest-hours">🕐 11am – 9pm daily</div><p class="rest-desc">Taniti's most celebrated local restaurant. Fresh fish caught daily, served with traditional rice and tropical sides in a relaxed harbor-view setting.</p></div>
+      <div class="restaurant-card" data-food="local"><h3>Yellow Leaf Grill</h3><div class="rest-hours">🕐 7am – 10pm daily</div><p class="rest-desc">Beachfront dining with a menu built around locally sourced fish, rice dishes, and fresh tropical fruit. Popular for breakfast and sunset dinners.</p></div>
+      <div class="restaurant-card" data-food="local"><div class="rest-header"><h3>The Harbor Kitchen</h3><span class="cuisine-tag tag-local">Local</span></div><div class="rest-hours">🕐 12pm – 8pm, closed Mondays</div><p class="rest-desc">A family-run local favorite near the harbor serving hearty fish stews, grilled catch-of-the-day, and homemade coconut desserts.</p></div>
+      <div class="restaurant-card" data-food="american"><div class="rest-header"><h3>Pacific Burgers &amp; Co.</h3><span class="cuisine-tag tag-american">American</span></div><div class="rest-hours">🕐 10am – 11pm daily</div><p class="rest-desc">Classic American comfort food — burgers, fries, milkshakes, and sandwiches — just a short walk from the main hotel district.</p></div>
+      <div class="restaurant-card" data-food="american"><div class="rest-header"><h3>Sunrise Diner</h3><span class="cuisine-tag tag-american">American</span></div><div class="rest-hours">🕐 6am – 2pm daily</div><p class="rest-desc">The go-to spot for a full American breakfast. Eggs, pancakes, bacon, and strong coffee to fuel your day of exploring.</p></div>
+      <div class="restaurant-card" data-food="asian"><div class="rest-header"><h3>Jade Garden</h3><span class="cuisine-tag tag-asian">Pan-Asian</span></div><div class="rest-hours">🕐 12pm – 10pm, closed Tuesdays</div><p class="rest-desc">Taniti's top Pan-Asian dining experience. Features Thai, Japanese, and Chinese-inspired dishes made with local ingredients where possible.</p></div>
+      <div class="restaurant-card" data-food="asian"><div class="rest-header"><h3>Bamboo Bowl</h3><span class="cuisine-tag tag-asian">Pan-Asian</span></div><div class="rest-hours">🕐 11am – 9pm daily</div><p class="rest-desc">Casual and affordable Pan-Asian noodle and rice bowls. Great for a quick, satisfying lunch between activities.</p></div>
+      <div class="restaurant-card" data-food="pub"><div class="rest-header"><h3>Taniti Brewing Co.</h3><span class="cuisine-tag tag-pub">Pub / Brewery</span></div><div class="rest-hours">🕐 2pm – midnight daily (alcohol until midnight)</div><p class="rest-desc">Taniti's only microbrewery, producing small-batch craft beers inspired by the island's tropical flavors. Live music on weekends.</p></div>
+      <div class="restaurant-card" data-food="pub"><div class="rest-header"><h3>The Reef Bar</h3><span class="cuisine-tag tag-pub">Pub</span></div><div class="rest-hours">🕐 4pm – midnight (alcohol until midnight)</div><p class="rest-desc">Lively beach bar with cocktails, local beer, and light snacks. Popular with tourists and young Tanitians alike.</p></div>
+    </div>
+
+    <div class="grocery-section">
+      <h3>🛒 Grocery &amp; Convenience Stores</h3>
+      <div class="grocery-list">
+        <div class="grocery-item">Taniti City Supermarket<span>Full grocery selection, Taniti City</span></div>
+        <div class="grocery-item">Harbor Supermarket<span>Near the cruise ship dock</span></div>
+        <div class="grocery-item">Merriton Grocery<span>Smaller selection, Merriton Landing</span></div>
+        <div class="grocery-item">North Bay Grocery<span>Smaller selection, north of Taniti City</span></div>
+        <div class="grocery-item">24-Hour Convenience Store<span>Open all day and night, Taniti City</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand">Visit Taniti</div><div class="footer-emergency"><h5>🚨 Emergency Contacts</h5><p>Hospital: +1 (808) 555-0100<br>Police: +1 (808) 555-0911</p></div></div>
+      <div class="footer-col"><h4>Explore</h4><a href="#" onclick="showPage('explore',null)">Activities</a><a href="#" onclick="showPage('stay',null)">Lodging</a></div>
+      <div class="footer-col"><h4>Info</h4><a href="#" onclick="showPage('info',null)">Visitor Info</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Local Laws</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Tanitian Government Tourism Office</span><span>taniti.gov.tp</span></div>
+  </footer>
+</div>
+
+<!-- ===== VISITOR INFO PAGE ===== -->
+<div class="page" id="page-info">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home',null)">Home</a> / Visitor Info</div>
+    <h1>Visitor Info</h1>
+    <p>Everything you need to know before and during your trip to Taniti.</p>
+  </div>
+
+  <div class="activities-section">
+    <div class="section-label">Getting Around</div>
+    <h2 class="section-title" style="font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--deep);margin-bottom:1.5rem;">Transportation on Taniti</h2>
+
+    <div class="transport-grid">
+      <div class="transport-card"><span class="transport-icon">🚌</span><h3>Public Bus</h3><p>Serves Taniti City, 5am to 11pm daily. Affordable and reliable for city sightseeing.</p></div>
+      <div class="transport-card"><span class="transport-icon">🚐</span><h3>Private Bus</h3><p>Private bus services connect the rest of the island outside Taniti City.</p></div>
+      <div class="transport-card"><span class="transport-icon">🚕</span><h3>Taxi</h3><p>Taxis are available throughout Taniti City. Hail on the street or ask your hotel to arrange one.</p></div>
+      <div class="transport-card"><span class="transport-icon">🚗</span><h3>Rental Car</h3><p>Available from the local agency near the airport. Ideal for exploring the island independently.</p></div>
+      <div class="transport-card"><span class="transport-icon">🚲</span><h3>Bike Rental</h3><p>Bikes and helmets available from multiple vendors. Helmets are required by law.</p></div>
+      <div class="transport-card"><span class="transport-icon">🚶</span><h3>Walking</h3><p>Taniti City is flat and very walkable. Merriton Landing is also easy to explore on foot.</p></div>
+    </div>
+
+    <div class="local-laws">
+      <h3>⚖️ Local Laws &amp; Customs</h3>
+      <div class="law-item"><span class="law-icon">🍺</span><div>Alcohol cannot be served or sold between <strong>midnight and 9:00 a.m.</strong></div></div>
+      <div class="law-item"><span class="law-icon">🔞</span><div>The legal <strong>drinking age is 18</strong>. Note: this is not always strictly enforced, but the law applies to all visitors.</div></div>
+      <div class="law-item"><span class="law-icon">🪖</span><div>Bicycle helmets are <strong>required by law</strong> when riding rental bikes.</div></div>
+      <div class="law-item"><span class="law-icon">📅</span><div>Taniti observes many <strong>national holidays</strong>. Attractions and restaurants may be closed — plan accordingly.</div></div>
+      <div class="law-item"><span class="law-icon">🔒</span><div>Violent crime is very rare, but <strong>pickpocketing</strong> has increased in tourist areas. Keep valuables secure.</div></div>
+    </div>
+
+    <div class="accordion-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)">💵 Currency, Payments &amp; Banking<span class="accordion-arrow">▼</span></button><div class="accordion-body">Taniti uses the <strong>US dollar</strong> as its primary currency. Many businesses also accept euros and yen. Major credit cards are accepted at most hotels and larger restaurants. Several banks in Taniti City offer currency exchange services. It is recommended to carry some cash for smaller vendors and local restaurants.</div></div>
+      <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)">🔌 Power Outlets &amp; Voltage<span class="accordion-arrow">▼</span></button><div class="accordion-body">Power outlets on Taniti are <strong>120 volts</strong> — the same standard used in the United States. US plug shapes are compatible. Visitors from other countries may need a plug adapter.</div></div>
+      <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)">🗣️ Language &amp; Communication<span class="accordion-arrow">▼</span></button><div class="accordion-body">Many younger Tanitians speak <strong>fluent English</strong>. In rural areas, especially among older residents, very little English is spoken. In tourist areas, Taniti City, and all hotels, English communication is generally straightforward. The hospital has multilingual staff available.</div></div>
+      <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)">🏥 Healthcare &amp; Medical Services<span class="accordion-arrow">▼</span></button><div class="accordion-body">Taniti has <strong>one hospital and several clinics</strong>. The hospital employs many multilingual staff members. For serious medical needs, the hospital is located in Taniti City. It is recommended that all visitors purchase travel health insurance before arriving.</div></div>
+      <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)">✈️ Getting to Taniti<span class="accordion-arrow">▼</span></button><div class="accordion-body">Almost all visitors arrive <strong>by air</strong> through Taniti's small airport, which accommodates small jets and propeller planes. A small cruise ship also docks at Yellow Leaf Bay <strong>once per week</strong>. The airport is currently being expanded to accommodate larger jets in the coming years.</div></div>
+      <div class="accordion-item"><button class="accordion-header" onclick="toggleAccordion(this)">📅 National Holidays &amp; Closures<span class="accordion-arrow">▼</span></button><div class="accordion-body">Taniti celebrates a large number of national holidays throughout the year. On these days, <strong>many tourist attractions and restaurants will be closed.</strong> It is strongly recommended to check the current holiday schedule when planning your itinerary. Contact the tourism office for a full list of upcoming holidays.</div></div>
+    </div>
+
+    <div class="emergency-box">
+      <h3>🚨 Emergency Contacts</h3>
+      <ul class="emergency-list">
+        <li>Taniti General Hospital <span>+1 (808) 555-0100</span></li>
+        <li>Police Emergency Line <span>+1 (808) 555-0911</span></li>
+        <li>Medical Clinics (General) <span>+1 (808) 555-0120</span></li>
+        <li>Tourism Office (Non-Emergency) <span>+1 (808) 555-0200</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand">Visit Taniti</div><div class="footer-emergency"><h5>🚨 Emergency Contacts</h5><p>Hospital: +1 (808) 555-0100<br>Police: +1 (808) 555-0911</p></div></div>
+      <div class="footer-col"><h4>Explore</h4><a href="#" onclick="showPage('explore',null)">Activities</a><a href="#" onclick="showPage('stay',null)">Lodging</a><a href="#" onclick="showPage('eat',null)">Eat &amp; Drink</a></div>
+      <div class="footer-col"><h4>Info</h4><a href="#">Local Laws</a><a href="#">Holiday Schedule</a><a href="#">Currency Info</a></div>
+      <div class="footer-col"><h4>Contact</h4><a href="#">Tourism Office</a><a href="#">Emergency Contacts</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Tanitian Government Tourism Office</span><span>taniti.gov.tp</span></div>
+  </footer>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <h2 id="modalTitle">Book Activity</h2>
+    <p id="modalBody">Details here.</p>
+    <div style="display:grid;gap:0.7rem;margin-top:1rem;">
+      <input type="date" style="padding:0.7rem;border:1px solid #ddd;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:0.9rem;" placeholder="Select date"/>
+      <input type="number" min="1" max="20" placeholder="Number of guests" style="padding:0.7rem;border:1px solid #ddd;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:0.9rem;"/>
+      <input type="email" placeholder="Your email address" style="padding:0.7rem;border:1px solid #ddd;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:0.9rem;"/>
+    </div>
+    <button class="btn-primary" style="margin-top:1rem;width:100%;text-align:center;" onclick="confirmBooking()">Confirm Request</button>
+    <p class="modal-note">You will receive a confirmation email within 24 hours.</p>
+  </div>
+</div>
+
+<script>
+function showPage(id, linkEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (linkEl) linkEl.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+
+function filterActivities(cat, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#activitiesGrid .activity-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+function filterFood(cat, btn) {
+  document.querySelectorAll('#restaurantGrid').length;
+  btn.closest('div').querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#restaurantGrid .restaurant-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.food === cat) ? 'block' : 'none';
+  });
+}
+
+function toggleAccordion(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.accordion-header').forEach(b => b.classList.remove('open'));
+  if (!isOpen) { body.classList.add('open'); btn.classList.add('open'); }
+}
+
+function openModal(title, body) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').textContent = body;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+}
+
+function closeModalBtn() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function confirmBooking() {
+  closeModalBtn();
+  setTimeout(() => alert('Booking request received! You will receive a confirmation email within 24 hours. Thank you for choosing Taniti!'), 100);
+}
+</script>
+</body>
+</html>
